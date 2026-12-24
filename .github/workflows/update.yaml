@@ -1,9 +1,10 @@
 name: Update
 
 # Takes the latest release of golyze into the formula: verifies who built it,
-# installs and tests it, and commits. golyze's repository has no access to
-# this one, so this looks for a release by itself.
+# installs and tests it, and commits. golyze's repository starts this after a
+# release but cannot write here, so this looks up the release by itself.
 on:
+  # A fallback: GitHub skips most of these runs.
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
@@ -24,10 +25,16 @@ jobs:
       contents: read
     outputs:
       formula: ${{ steps.upload.outputs.artifact-id }}
+      base: ${{ steps.base.outputs.sha }}
     steps:
       - uses: actions/checkout@v6.0.2
         with:
+          # Not the commit of the run: another update may have finished while
+          # this one waited.
+          ref: main
           persist-credentials: false
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       # Outside the schedule, a change of the script reaches the formula of the
       # current version too.
       - run: scripts/update.sh "$MODE"
@@ -78,6 +85,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
         with:
+          # The commit that was compared, so that the push fails if main has moved. A
+          # re-run of this job alone could otherwise bring back an old version.
+          ref: ${{ needs.verify.outputs.base }}
           persist-credentials: true
       # By ID, because a job that ran golyze could have replaced the artifact of
       # that name.
@@ -90,4 +100,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Formula
           git commit -m "golyze $(sed -n 's#.*/download/v\([^/]*\)/.*#\1#p' Formula/golyze.rb | head -n 1)"
-          git push
+          git push origin HEAD:main
