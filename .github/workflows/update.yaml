@@ -1,9 +1,10 @@
 name: Update
 
 # Takes the latest release of golyze into the formula: verifies who built it,
-# installs and tests it, and commits. golyze's repository has no access to
-# this one, so this looks for a release by itself.
+# installs and tests it, and commits. golyze's repository starts this after a
+# release but cannot write here, so this looks up the release by itself.
 on:
+  # A fallback: GitHub skips most of these runs.
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
