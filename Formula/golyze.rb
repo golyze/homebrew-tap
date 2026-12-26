@@ -1,7 +1,7 @@
 class Golyze < Formula
   desc "Go linter for AI agents: adopt analyzers gradually, then move them into go test"
   homepage "https://github.com/golyze/golyze"
-  license "GPL-3.0-only"
+  license "MIT"
 
   depends_on "go" => :test
 
