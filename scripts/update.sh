@@ -48,7 +48,7 @@ linux_amd64=$(sum linux_amd64)
 mkdir -p Formula
 cat > "$formula" <<RUBY
 class Golyze < Formula
-  desc "Fast Go linter built for AI coding agents"
+  desc "Go linter for AI agents: adopt analyzers gradually, then move them into go test"
   homepage "https://github.com/$src"
   license "GPL-3.0-only"
 
