@@ -1,5 +1,5 @@
 class Golyze < Formula
-  desc "Fast Go linter built for AI coding agents"
+  desc "Go linter for AI agents: adopt analyzers gradually, then move them into go test"
   homepage "https://github.com/golyze/golyze"
   license "GPL-3.0-only"
 

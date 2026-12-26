@@ -1,6 +1,6 @@
 # golyze/homebrew-tap
 
-[Homebrew](https://brew.sh) formula for [golyze](https://github.com/golyze/golyze), a fast Go linter built for AI coding agents.
+[Homebrew](https://brew.sh) formula for [golyze](https://github.com/golyze/golyze), a Go linter for AI agents, with which a repository adopts analyzers gradually and then moves them into `go test`.
 
 ```sh
 brew install golyze/tap/golyze
