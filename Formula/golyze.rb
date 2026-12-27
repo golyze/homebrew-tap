@@ -7,22 +7,22 @@ class Golyze < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/golyze/golyze/releases/download/v0.0.7/golyze_darwin_arm64.tar.gz"
-      sha256 "fb8cc8503efee113a5a7ff0b8dd08c349cad6003a0d38ea633f30a86b7a17f9b"
+      url "https://github.com/golyze/golyze/releases/download/v0.0.8/golyze_darwin_arm64.tar.gz"
+      sha256 "3e99b56096272f619a8697693feef17b67823d86ff80382d0c6d84ec681f5a12"
     end
     on_intel do
-      url "https://github.com/golyze/golyze/releases/download/v0.0.7/golyze_darwin_amd64.tar.gz"
-      sha256 "5e6683740dc2c3f1ab15cd6f4f8d8802e888e8b2b44e15e682c8c54545688282"
+      url "https://github.com/golyze/golyze/releases/download/v0.0.8/golyze_darwin_amd64.tar.gz"
+      sha256 "63fb80c7965bb7d0efa361aa06f17180a56a1bf9e91503e3fb161a42412895b8"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/golyze/golyze/releases/download/v0.0.7/golyze_linux_arm64.tar.gz"
-      sha256 "ec12f046f398cfdee7c0773aedaf5fdfbd4702c62222225337630af176727b88"
+      url "https://github.com/golyze/golyze/releases/download/v0.0.8/golyze_linux_arm64.tar.gz"
+      sha256 "08a1ccbc0ba94ea2790a6bbbfe8cb3185ce90c2475a306aa70b46b8df51de5d4"
     end
     on_intel do
-      url "https://github.com/golyze/golyze/releases/download/v0.0.7/golyze_linux_amd64.tar.gz"
-      sha256 "64710580fbfc299eedd1be8803787c1f59a43bc7a214c75b101f7a177c2e2a08"
+      url "https://github.com/golyze/golyze/releases/download/v0.0.8/golyze_linux_amd64.tar.gz"
+      sha256 "094decf60854d903296b514daac10d24e11eee1a8ec063156189c7d7358ae09a"
     end
   end
 
