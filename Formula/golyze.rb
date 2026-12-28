@@ -7,22 +7,22 @@ class Golyze < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/golyze/golyze/releases/download/v0.0.9/golyze_darwin_arm64.tar.gz"
-      sha256 "b76b4db39bc79d85b2c2f9e5bfc98621f31c83322710e3274917af0efbcc564c"
+      url "https://github.com/golyze/golyze/releases/download/v0.0.10/golyze_darwin_arm64.tar.gz"
+      sha256 "1d457461e7b5ae2df133701c92659a7ba5806810150d07c7a9af0d9f8ed8eb12"
     end
     on_intel do
-      url "https://github.com/golyze/golyze/releases/download/v0.0.9/golyze_darwin_amd64.tar.gz"
-      sha256 "2d3627e8d2302099907b5e103b25223f86fde91da1ffd2a929d4efdb5ad1cf5c"
+      url "https://github.com/golyze/golyze/releases/download/v0.0.10/golyze_darwin_amd64.tar.gz"
+      sha256 "4f5d1b46f76ef4202a097271cebbbde454007569525a33b91847c291d082507d"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/golyze/golyze/releases/download/v0.0.9/golyze_linux_arm64.tar.gz"
-      sha256 "f1790c4d1cf54771fb0bd59287f14df2f91bc8f25b61aee8ddc3d900f8607192"
+      url "https://github.com/golyze/golyze/releases/download/v0.0.10/golyze_linux_arm64.tar.gz"
+      sha256 "63755d30b6617aad7af8d2fa8a48d233b8748d467683a8f4d799d9ec1296d307"
     end
     on_intel do
-      url "https://github.com/golyze/golyze/releases/download/v0.0.9/golyze_linux_amd64.tar.gz"
-      sha256 "3d0fc9c2c6fa999f9d2278f53148bee6c492e3d3d5ed49b4987c36cc5cdced02"
+      url "https://github.com/golyze/golyze/releases/download/v0.0.10/golyze_linux_amd64.tar.gz"
+      sha256 "7b5ceaef03724f40fb2556a967428fac7f2d89ed2a52bd22547081dd5d519768"
     end
   end
 
@@ -40,6 +40,8 @@ class Golyze < Formula
   test do
     assert_equal "golyze v#{version}", shell_output("#{bin}/golyze version").strip
     (testpath/"go.mod").write "module example.com/m\n\ngo 1.25\n"
+    # Named here, so that the test does not depend on what the default preset holds.
+    (testpath/".golyze.yaml").write "rules:\n  govet/printf: error\n"
     (testpath/"m.go").write <<~GO
       package m
 
