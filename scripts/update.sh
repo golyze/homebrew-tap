@@ -89,6 +89,8 @@ class Golyze < Formula
   test do
     assert_equal "golyze v#{version}", shell_output("#{bin}/golyze version").strip
     (testpath/"go.mod").write "module example.com/m\n\ngo 1.25\n"
+    # Named here, so that the test does not depend on what the default preset holds.
+    (testpath/".golyze.yaml").write "rules:\n  govet/printf: error\n"
     (testpath/"m.go").write <<~GO
       package m
 
